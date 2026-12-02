@@ -5,11 +5,12 @@ import { assessObservedRisk } from "@/lib/observed-risk";
 import { readWatchlist } from "@/lib/store";
 import type { TokenSnapshot } from "@/lib/types";
 
-async function scan(addresses: string[]) {
+async function scan(addresses?: string[]) {
   const scannedAt = new Date().toISOString();
   const results: TokenSnapshot[] = [];
   try {
-    for (const address of addresses) {
+    const mints = addresses ?? (await readWatchlist()).map(entry => entry.address);
+    for (const address of mints) {
       const { token } = await fetchOnchainToken(address);
       results.push({ ...token, scannedAt, risk: assessObservedRisk(token) });
     }
@@ -24,7 +25,10 @@ async function scan(addresses: string[]) {
 
 export async function GET(request: Request) {
   const address = new URL(request.url).searchParams.get("address");
-  return scan(address ? [address] : (await readWatchlist()).map(e => e.address));
+  if (address !== null && !address.trim()) {
+    return NextResponse.json({ code: "INVALID_ADDRESS", error: "Expected a Solana mint address." }, { status: 400 });
+  }
+  return scan(address === null ? undefined : [address]);
 }
 
 export async function POST(request: Request) {

@@ -1,13 +1,23 @@
 import { NextResponse } from "next/server";
+import { DataError } from "@/lib/onchain";
 import {
   addToWatchlist,
   readWatchlist,
   removeFromWatchlist,
 } from "@/lib/store";
 
+function watchlistError(error: unknown) {
+  if (!(error instanceof DataError)) throw error;
+  const field = error.code === "INVALID_ADDRESS" ? "address" : undefined;
+  return NextResponse.json({ code: error.code, error: error.message, field }, { status: error.status });
+}
+
 export async function GET() {
-  const entries = await readWatchlist();
-  return NextResponse.json({ entries });
+  try {
+    return NextResponse.json({ entries: await readWatchlist() });
+  } catch (error) {
+    return watchlistError(error);
+  }
 }
 
 export async function POST(request: Request) {
@@ -17,10 +27,7 @@ export async function POST(request: Request) {
   }
   const { address, symbol, name } = body as Record<string, unknown>;
   if (typeof address !== "string" || address.trim() === "") {
-    return NextResponse.json(
-      { error: "address (Solana mint) is required" },
-      { status: 400 },
-    );
+    return watchlistError(new DataError("INVALID_ADDRESS", "address (Solana mint) is required", 400));
   }
   if (typeof symbol !== "string" || symbol.trim() === "") {
     return NextResponse.json(
@@ -28,12 +35,15 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  const { entries, added } = await addToWatchlist({
-    address: address.trim(),
-    symbol: symbol.trim().toUpperCase(),
-    name: typeof name === "string" ? name : undefined,
-  });
-  return NextResponse.json({ entries, added }, { status: added ? 201 : 200 });
+  try {
+    const { entries, added } = await addToWatchlist({
+      address, symbol: symbol.trim().toUpperCase(),
+      name: typeof name === "string" ? name : undefined,
+    });
+    return NextResponse.json({ entries, added }, { status: added ? 201 : 200 });
+  } catch (error) {
+    return watchlistError(error);
+  }
 }
 
 export async function DELETE(request: Request) {
@@ -45,6 +55,10 @@ export async function DELETE(request: Request) {
       { status: 400 },
     );
   }
-  const { entries, removed } = await removeFromWatchlist(address);
-  return NextResponse.json({ entries, removed });
+  try {
+    const { entries, removed } = await removeFromWatchlist(address);
+    return NextResponse.json({ entries, removed });
+  } catch (error) {
+    return watchlistError(error);
+  }
 }
