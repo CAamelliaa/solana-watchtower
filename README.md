@@ -13,6 +13,9 @@ decides and acts on CoinGecko data. Built for the **Long Tail hackathon**
 - **Scan** — fetch price, 1h/24h change, volume, liquidity, FDV/market cap,
   pool age, tx count, top-10 holders, buy/sell tax and honeypot signals
   (`/api/scan`).
+- **Brief** — `GET /api/brief` summarizes the watchlist in Chinese. Add
+  `?address=<mint>` for one token. Each entry includes its observed score,
+  level, triggered reasons and unassessed rules. Partial scores are lower bounds.
 - **Risk engine** — deterministic 0–100 score from the numbers above, with
   one reason per triggered rule (`lib/risk.ts`). The agent layer only turns
   reasons into plain language; it never changes a score or invents a number.
