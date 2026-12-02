@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "description": "Solana Watchtower \u2014 monitor Solana long-tail tokens with live CoinGecko data. Long Tail hackathon, AI Agents track.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0",
+    "tsx": "^4.23.15"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "solana-watchtower",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "next lint",
+    "start": "next start",
+    "test": "vitest run",
+    "live-check": "tsx scripts/live-check.ts"
+  },
+  "version": "0.1.0"
+}

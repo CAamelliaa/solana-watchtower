@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0b0e14;
+  color: #e6e9f0;
+}
+a {
+  color: #7aa2ff;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+.sub {
+  color: #9aa3b2;
+  margin: 0 0 16px;
+}
+.banner {
+  border: 1px solid #b58900;
+  background: #2a2300;
+  color: #ffd75e;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.card {
+  border: 1px solid #232838;
+  background: #12161f;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #232838;
+}
+th {
+  color: #9aa3b2;
+  font-weight: 600;
+}
+tr {
+  cursor: pointer;
+}
+tr.selected {
+  background: #1a2030;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge.low {
+  background: #12351f;
+  color: #4ade80;
+}
+.badge.medium {
+  background: #3a2f00;
+  color: #facc15;
+}
+.badge.high {
+  background: #3d1a00;
+  color: #fb923c;
+}
+.badge.critical {
+  background: #450a0a;
+  color: #f87171;
+}
+.mono {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.ghost {
+  background: transparent;
+  border: 1px solid #374151;
+  color: #e6e9f0;
+}
+input {
+  background: #0b0e14;
+  color: #e6e9f0;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  margin-right: 8px;
+}
+ul {
+  padding-left: 18px;
+}
+li {
+  margin-bottom: 6px;
+}
+.kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.kv div {
+  background: #0b0e14;
+  border: 1px solid #232838;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.kv span {
+  display: block;
+  font-size: 11px;
+  color: #9aa3b2;
+}
+.kv strong {
+  font-size: 15px;
+}
+.error {
+  color: #f87171;
+}

@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+
+# Production
+build/
+dist/
+
+# Environment — NEVER commit a real key. See .env.example.
+.env
+.env.*
+!.env.example
+
+# Local data — watchlist is user-local state, not source.
+data/watchlist.json
+
+# Misc
+.DS_Store
+*.log
